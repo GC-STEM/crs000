@@ -12,7 +12,7 @@
 
 Welcome to the **CRS-000 Code Repository**! This repository supplements your [**Brightspace**](https://learn.snhu.edu/d2l/home) course with the files, instructions, and resources needed to complete **computing-related assignments**, such as programming, data analysis, and technical projects. Other course activities, including discussions, quizzes, and written assignments, remain in Brightspace.
 
-**New to GitHub?** Don't worry if the folders and files look unfamiliar. Start with the [**Module 1 Setup Tasks**](#1-1-setup-tasks) below, which will guide you through setting up and using your own course repository. After setup, use the module activity link for your current week to open the activity’s README and find the files you’ll work with.
+**New to GitHub?** Don't worry if the folders and files look unfamiliar. Start with the [**Setup Tasks**](#setup-tasks) below, which will guide you through setting up and using your own course repository. After setup, use the module activity link for your current week to open the activity’s README and find the files you’ll work with.
 
 ---
 
@@ -25,17 +25,60 @@ Welcome to the **CRS-000 Code Repository**! This repository supplements your [**
 
 Complete the following module activities in the order listed to successfully progress through the course.
 
-1. [1-1 Setup Tasks](#1-1-setup-tasks)
+1. [Setup Tasks](#setup-tasks)
 2. [Repository Activities](#repository-activities)
 3. [Help and Support](#help-and-support)
 
-## 1-1 Setup Tasks
+## Setup Tasks
 
-1. [**Set up your GitHub account**](https://github.com/GC-STEM/soe/wiki/GitHub-Setup)
+Complete the Module One [**1-1 Setup Tasks**](https://github.com/GC-STEM/crs000/wiki/1%E2%80%901-Setup-Tasks) before starting on other repository activities, ideally before the end of Week 1.
 
-Complete the [**1-1 Setup Tasks**](https://github.com/GC-STEM/crs000/wiki/1%E2%80%901-Setup-Tasks) before starting on other repository activities, ideally before the end of Week 1.
+### Set up your personal GitHub account
 
-If you are unable to complete the Module 1 Setup Tasks, you can open the course environment in GitHub Codespaces. Click the button below and wait for automatic setup to complete. Follow any onscreen instructions.
+Set up your personal GitHub account only once. If you successfully completed this step in a previous course, skip this step.
+
+**To set up your personal GitHub account**, follow the instructions in the [GitHub Setup](https://github.com/GC-STEM/soe/wiki/GitHub-Setup) guide.
+
+### Set up your Standard Operating Environment
+
+Set up your STEM Standard Operating Environment (SOE) only once per computer. If you successfully completed this step in a previous course, skip this step unless your computer has changed.
+
+**To set up the SOE on your computer**, follow the platform-specific instructions below.
+
+- [**Windows**](https://github.com/GC-STEM/soe/wiki/SOE-Setup-on-Windows)
+- [**macOS**](https://github.com/GC-STEM/soe/wiki/SOE-Setup-on-macOS)
+- [**Linux**](https://github.com/GC-STEM/soe/wiki/SOE-Setup-on-Linux)
+
+### Set up your Course Computing Environment
+
+Set up your Course Computing Environment (CCE) only once per computer.
+
+**To set up the CCE on your computer**, follow the platform-specific instructions below.
+
+- [**Windows**](https://github.com/GC-STEM/crs000/wiki/CCE-Setup-on-Windows)
+- [**macOS**](https://github.com/GC-STEM/crs000/wiki/CCE-Setup-on-macOS)
+- [**Linux**](https://github.com/GC-STEM/crs000/wiki/CCE-Setup-on-Linux)
+
+### Copy the course repository
+
+> [!CAUTION]
+> Run each command block only once during course setup. Maintain only one local copy and one private GitHub copy of the course repository. Multiple local copies can cause confusion about which copy contains your latest work and may lead to submitting outdated coursework. If a command fails or a copy already exists, stop and resolve the issue before continuing.
+
+Clone the course repository to your local machine.
+
+<!-- ci:command-test id=clone-course-repo fixture=empty-repos expect=repo -->
+```shell
+gh api --method PUT user/starred/GC-STEM/crs000
+git clone --origin upstream https://github.com/GC-STEM/crs000.git "$HOME/Repos/crs000"
+```
+
+Copy the course repository to your GitHub account.
+
+<!-- ci:command-test id=copy-course-repo fixture=empty-repos expect=repo -->
+```shell
+cd "$HOME/Repos/crs000"
+gh repo create crs000 --private --source=. --remote=origin --push
+```
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/GC-STEM/crs000?quickstart=1)
 
@@ -43,13 +86,6 @@ If you are unable to complete the Module 1 Setup Tasks, you can open the course 
 > This is a temporary option for accessing the course computing environment in your browser. It is not a long-term replacement for the Module 1 Setup Tasks. Free usage is limited. [Learn more](https://github.com/GC-STEM/soe/wiki/Remote-Computing-Options).
 
 ## Repository Activities
-
-### 1-3 Example Activity: Higher/Lower Game
-
-The [Higher/Lower Game example](1-3_Example_Activity/README.md) demonstrates
-the activity document structure and AI mentoring with a Python deliverable,
-`high_low.py`. It adapts the IT 140 Module Four game for this demonstration;
-it does not replace that course's official pseudocode assignment.
 
 ### Modules {{A-B}}: {{A-B Common Activity Title}}
 
